@@ -33,52 +33,48 @@ window.SITE = {
       featured: true,
       title: "AquaGent",
       category: "ai",
-      label: "AI decision support · Full-stack web app",
-      oneLiner: "A full-stack web app for harvesting water from the air: it monitors a simulated plant and uses AI to recommend a fog-catching net or a water-absorbing MOF material, and for how long, with five role-based workspaces.",
+      label: "AI decision support · Water harvesting",
+      oneLiner: "An AI decision-support system that recommends the best way to harvest drinking water from the air: a fog-catching net or a water-absorbing MOF material, and for how long.",
       repo: "aquagent",
       course: "CS3081 Artificial Intelligence · CS3151 Software Engineering",
       instructor: "Dr. Naila Marir (CS3081) · Dr. Passent Elkafrawy (CS3151)",
       when: "Nov 2026",
-      status: "Working web app (academic demo)",
+      status: "Working prototype",
       accent: "aqua",
       links: [
-        { label: "Screens & demo accounts", href: "aquagent/" },
-        { label: "Technical report (PDF)", href: "aquagent/AquaGent_ACL_Report.pdf" }
+        { label: "Interactive demo", href: "aquagent/" },
+        { label: "Technical report (PDF)", href: "aquagent/AquaGent_ACL_Report.pdf" },
+        { label: "AI course code (CS3081)", href: "https://github.com/Zalameri/CS3081AI/tree/main/Projects/AquaGent" }
       ],
       members: ["Zainab Alameri", "Abubaker Baobaid"],
-      tech: ["Python", "FastAPI", "SQLite / SQLAlchemy", "HTML, CSS & JavaScript", "Bayesian inference", "CSP / backtracking", "pytest & Playwright", "SRS & UML"],
+      tech: ["Python", "Streamlit", "Bayesian inference", "CSP / backtracking", "unittest", "SRS & UML"],
       cover: "assets/img/projects/aquagent-ui.webp",
-      coverAlt: "AquaGent web app: Plant Operator workspace showing plant monitoring with temperature, humidity, tank level and registered devices",
+      coverAlt: "AquaGent interface: intelligent atmospheric water-harvesting decision support system, with weather, sensor and operating-limit inputs",
       phone: "assets/img/projects/aquagent-phone.webp",
       stats: [
-        { value: "69", label: "automated tests passing" },
-        { value: "5", label: "role-based workspaces" },
+        { value: "45", label: "unit tests passing" },
+        { value: "10", label: "simulated scenarios" },
         { value: "2", label: "AI methods combined" }
       ],
       problem: "Atmospheric water harvesting depends on humidity, temperature, fog and wind, all of which change hour by hour. No single method suits every condition, and a poor choice wastes both energy and water. Operators need a clear, justified answer to one question: which method should run today, and for how long?",
-      solution: "AquaGent combines two AI techniques. A Bayesian model estimates the probability of fog from the sensor reading, and a constraint solver lists every plan that is safe and fits the available time and energy. The feasible plans are then ranked and presented with an explanation, and the operator approves or rejects the recommendation. The web version wraps this in a FastAPI back end with a SQLite database, sign-in and five role-based workspaces (operator, engineer, technician, administrator and manager). The system advises; it never controls equipment directly.",
+      solution: "AquaGent combines two AI techniques. A Bayesian model estimates the probability of fog from the sensor reading, and a constraint solver lists every plan that is safe and fits the available time and energy. The feasible plans are then ranked and presented with an explanation, and the operator approves or rejects the recommendation. The system advises; it never controls equipment directly.",
       features: [
         "Bayesian fog probability that accounts for sensor accuracy; a missing reading falls back to the prior instead of guessing",
         "Constraint solver over harvesting method and duration, respecting safety, time, energy and weather limits",
         "Side-by-side comparison of a mesh fog collector and a MOF-303 sorbent bed",
         "Ranks only feasible plans and explains why the others were rejected",
         "Sensor validation that flags missing or out-of-range readings",
-        "Operator approval step: an unsafe plan cannot be approved, and every decision is stored",
-        "Five role-based workspaces with sign-in, role checks on every request and an audit log",
-        "Alarms, fault diagnosis with verification before closing, and water-service reports",
-        "Responsive layout that works on a phone, checked by a Playwright browser test"
+        "Operator approval step, run history and CSV export"
       ],
       gallery: [
         { src: "assets/img/projects/aquagent-diagram.webp", alt: "AquaGent system solution diagram: inputs, input checks, Bayesian network and CSP analysis, fog collector vs MOF sorbent bed, recommendation, output and operator decision", caption: "System architecture diagram" },
-        { src: "assets/img/projects/aquagent-planning.webp", alt: "AquaGent operating plan: fog probability 82.9%, Fog Collector recommended for 4 hours, same-window forecasts and safety checks", caption: "Operating plan: Bayesian fog probability, CSP alternatives and safety checks" },
-        { src: "assets/img/projects/aquagent-login.webp", alt: "AquaGent sign-in page: Water from air. Decisions with clarity.", caption: "Sign in with role-based demo accounts" },
-        { src: "assets/img/projects/aquagent-maintenance.webp", alt: "AquaGent Maintenance Technician workspace: fault diagnosis with readings and devices", caption: "Maintenance Technician: fault diagnosis" },
-        { src: "assets/img/projects/aquagent-manager.webp", alt: "AquaGent Site Manager workspace: water production, energy, target attainment and water per kWh", caption: "Site Manager: water-service report" },
+        { src: "assets/img/projects/aquagent-inputs.webp", alt: "AquaGent input panel: weather, sensors and safety, operating limits and collector specifications", caption: "Interface: weather, sensor and collector inputs" },
+        { src: "assets/img/projects/aquagent-results.webp", alt: "AquaGent results: Bayesian posterior and the recommended plan", caption: "Interface: Bayesian posterior and ranked recommendation" },
         { src: "assets/img/projects/aquagent-infographic.webp", alt: "AquaGent infographic: the problem, the read-compare-recommend solution, the two harvesting methods and how it works", caption: "Project infographic", tall: true }
       ],
       role: "We worked together on every part of the project, from the literature review and agent design to the code, tests, experiments and report, and shared the work equally",
       teamSize: 2,
-      notes: "An academic demo: all plant, weather and production data are simulated, Bayesian parameters, yields and energy rates are illustrative assumptions, and it is not meant to be deployed publicly."
+      notes: "A course prototype: Bayesian parameters, yields and energy rates are illustrative assumptions, not field measurements."
     },
     {
       slug: "plantcare-ai",
@@ -291,11 +287,11 @@ window.SITE = {
     { name: "Languages", skills: [
       { name: "Python", projects: ["aquagent", "student-grade-tracker"] },
       { name: "TypeScript", projects: ["plantcare-ai"] },
-      { name: "JavaScript", projects: ["smart-study", "plantcare-ai", "aquagent"] },
+      { name: "JavaScript", projects: ["smart-study", "plantcare-ai"] },
       { name: "Java", projects: ["atm-management-system"] },
       { name: "PHP", projects: ["smart-study"] },
       { name: "SQL", projects: ["student-course-management", "smart-study"] },
-      { name: "HTML & CSS", projects: ["smart-study", "plantcare-ai", "aquagent"] }
+      { name: "HTML & CSS", projects: ["smart-study", "plantcare-ai"] }
     ]},
     { name: "AI & reasoning", skills: [
       { name: "Bayesian inference", projects: ["aquagent"] },
@@ -307,8 +303,7 @@ window.SITE = {
     { name: "Frameworks & data", skills: [
       { name: "React", projects: ["plantcare-ai"] },
       { name: "Tailwind CSS", projects: ["plantcare-ai"] },
-      { name: "FastAPI", projects: ["aquagent"] },
-      { name: "SQLAlchemy / SQLite", projects: ["aquagent"] },
+      { name: "Streamlit", projects: ["aquagent"] },
       { name: "Zod", projects: ["plantcare-ai"] },
       { name: "MySQL / MariaDB", projects: ["smart-study", "student-course-management"] }
     ]},
