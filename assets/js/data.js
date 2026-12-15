@@ -72,7 +72,7 @@ window.SITE = {
         { src: "assets/img/projects/aquagent-results.webp", alt: "AquaGent results: Bayesian posterior and the recommended plan", caption: "Interface: Bayesian posterior and ranked recommendation" },
         { src: "assets/img/projects/aquagent-infographic.webp", alt: "AquaGent infographic: the problem, the read-compare-recommend solution, the two harvesting methods and how it works", caption: "Project infographic", tall: true }
       ],
-      role: "We worked together on every part of the project, from the literature review and agent design to the code, tests, experiments and report, and shared the work equally",
+      role: "Zainab Alameri: literature review, Bayesian inference, agent design and documentation. Abubaker Baobaid: system development, CSP-based decision-making, testing and performance evaluation",
       teamSize: 2,
       notes: "A course prototype: Bayesian parameters, yields and energy rates are illustrative assumptions, not field measurements."
     },
